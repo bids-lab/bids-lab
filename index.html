@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bio-Intelligent Devices and Systems Laboratory</title>
+<meta name="claude:search" content="Website of a biomedical engineering research lab: medical image analysis, biosensors, biomaterials, nanoparticles and low-cost diagnostic devices. Visitors read about research, projects, the lab head, a linked publication list, teaching and how to join or collaborate. Pink and violet, like a stained tissue slide, with a drying droplet you control with a slider. Also: lab homepage, research group site, academic website.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* H&E stain: eosin pink ground, hematoxylin violet ink, one green for emitted light */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1033);--ink:light-dark(#2f1858,#f8e6ef);--pink:light-dark(#f4aecb,#4a1f52);--pale:light-dark(#fbe1eb,#2b1845);--violet:light-dark(#3f2178,#130a24);--mid:light-dark(#8d4fa3,#c78bd6);--soft:light-dark(#5d4a7c,#ccb6d6);--green:#16d483;--line:light-dark(#d9bfd6,#533a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+h2{font-size:clamp(30px,4.4vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+h3{font-size:21px;line-height:1.2;font-weight:700}
+p{max-width:64ch}a{color:inherit;text-underline-offset:4px}
+a:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.band{padding:clamp(48px,7vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.add{display:block;border:1.5px dashed var(--mid);padding:12px 14px;color:var(--soft);font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--pink);padding:0 max(5vw,16px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-block:12px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}nav a:first-child{font-weight:700;font-size:19px;margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,64px);align-items:center;padding-block:clamp(16px,3vw,40px) clamp(32px,5vw,64px)}
+h1{font-size:clamp(34px,4.7vw,56px);line-height:1.04;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.hero p{margin-top:20px;font-size:18px}
+#drop{display:block;width:100%;max-width:580px;margin:auto}
+.dry{max-width:460px;margin:8px auto 0}.dry label{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+@media(max-width:1080px){nav a:first-child{width:100%}nav{gap:0 18px}}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}#drop{max-width:330px}}
+</style>
+<header class="top" id="home"><div class="in">
+<nav aria-label="Main"><a href="#home">Bio-Intelligent Devices and Systems Laboratory</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#people">People</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a></nav>
+<div class="hero"><div>
+<h1>We build devices and algorithms that help diagnose and treat disease</h1>
+<p>BIDS Lab at Sri Ramachandra Institute of Higher Education and Research, Chennai. We work on AI in medicine, biomaterials, tissue engineering, and active and non-active medical devices, with the aim of turning them into clinical solutions.</p>
+</div><div>
+<svg id="drop" viewBox="0 0 600 600" role="img" aria-label="Illustration of a biofluid droplet drying into a ringed, cracked pattern"></svg>
+<div class="dry"><label for="t"><span>Dry the droplet</span><span id="tl"></span></label><input id="t" type="range" min="0" max="100" value="82"></div>
+</div></div></div></header>
+
+<style>
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.themes article{display:grid;grid-template-rows:auto 1fr}
+.themes svg{display:block;width:100%;height:auto}
+.themes div{padding:26px max(5vw,16px) 48px}.themes p{margin-top:10px}
+@media(max-width:640px){.themes{grid-template-columns:minmax(0,1fr)}.themes div{padding-bottom:36px}}
+</style>
+<main>
+<section id="research"><div class="band" style="padding-bottom:36px"><div class="in"><h2>What we work on</h2></div></div>
+<div class="themes">
+<article><svg id="s1" viewBox="0 0 640 300" role="img" aria-label="Illustration of stained liver tissue with pale fat droplets, one region outlined"></svg><div><h3>Reading medical images with deep learning</h3><p>We train neural networks to find and grade disease in medical images. Published studies cover Alzheimer’s disease, multiple sclerosis and periodontal disease. We are now working on staging fatty liver disease from biopsy slides.</p></div></article>
+<article><svg viewBox="0 0 640 300" role="img" aria-label="Illustration of a sensor patch on skin over a wound"><rect width="640" height="300" fill="#f7c9b4"/><path d="M0 214C160 186 420 246 640 204V300H0z" fill="#e79f8d"/><path d="M0 256C200 232 430 284 640 250V300H0z" fill="#cf7277"/><ellipse cx="320" cy="150" rx="92" ry="30" fill="#b23a55"/><rect x="176" y="62" width="288" height="168" rx="46" fill="#fff" fill-opacity=".72"/><g fill="none" stroke="#3f2178" stroke-width="5" stroke-linecap="round"><path d="M320 146a24 24 0 1 1-24 24"/><path d="M320 122a48 48 0 1 0 48 48"/><path d="M296 170V206H232M368 170V206H408M320 146V100H408"/></g><circle cx="320" cy="170" r="11" fill="#3f2178"/><rect x="398" y="86" width="42" height="28" rx="5" fill="#3f2178"/><circle cx="419" cy="100" r="6" fill="#16d483"/><circle cx="224" cy="206" r="9" fill="#3f2178"/><circle cx="414" cy="206" r="9" fill="#3f2178"/></svg><div><h3>Biosensors and wearables</h3><p>We develop sensors that work at the body’s surface. Our connected wearable tracks temperature to catch early signs of tennis elbow. A current project is an AI-based patch for monitoring chronic wounds remotely.</p></div></article>
+<article><svg viewBox="0 0 640 300" role="img" aria-label="Illustration of a nanoparticle absorbing near-infrared light and emitting green light"><rect width="640" height="300" fill="#2a1452"/><path d="M0 92L262 138V164L0 210z" fill="#a8324f"/><path d="M376 138L640 40V262L376 164z" fill="#16d483"/><circle cx="320" cy="150" r="88" fill="#5a3796"/><path d="M320 62a88 88 0 0 1 0 176a112 112 0 0 0 0-176z" fill="#462780"/><path d="M320 98l45 26v52l-45 26-45-26v-52z" fill="#f4aecb"/><path d="M320 98l45 26-45 26-45-26z" fill="#fde6ef"/><path d="M320 150l45-26v52l-45 26z" fill="#d77ba5"/><g font-family="Schibsted Grotesk,sans-serif" font-size="23" font-weight="500"><text x="20" y="157" fill="#fff">Near-infrared in</text><text x="622" y="157" text-anchor="end" fill="#10321f">Visible light out</text></g></svg><div><h3>Nanoparticles for imaging and therapy</h3><p>Upconversion nanoparticles turn near-infrared light, which reaches deeper into tissue, into visible light. We study them for imaging and light-activated treatment. We also simulate how magnetic nanoparticles heat tissue in a radio-frequency field.</p></div></article>
+<article><svg viewBox="0 0 640 300" role="img" aria-label="Illustration of a camera imaging dried droplets on a glass slide"><rect width="640" height="300" fill="#ffd4e3"/><rect y="236" width="640" height="64" fill="#e593b7"/><path d="M430 22h24v214h-24z" fill="#3f2178"/><path d="M372 218h140v20H372z" fill="#2a1452"/><path d="M270 44h172v18H270z" fill="#3f2178"/><rect x="246" y="24" width="112" height="66" rx="8" fill="#3f2178"/><path d="M330 24h20a8 8 0 0 1 8 8v50a8 8 0 0 1-8 8h-20z" fill="#2a1452"/><path d="M272 90h60v34h-60z" fill="#5a3796"/><path d="M280 124h44v10h-44z" fill="#16d483"/><path d="M282 134h40l78 72H204z" fill="#fff" fill-opacity=".6"/><path d="M150 206h304v12H150z" fill="#fff"/><path d="M150 214h304v4H150z" fill="#c9a3cf"/><g fill="#8d4fa3"><path d="M200 206q26-13 52 0zM276 206q26-13 52 0zM352 206q26-13 52 0z"/></g></svg><div><h3>Low-cost diagnostic instruments</h3><p>A drop of body fluid leaves a pattern as it dries. We have used deep learning to analyse dried blood droplets, and are building an inexpensive camera system to bring down the cost of a test.</p></div></article>
+</div>
+<style>
+.wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;background:var(--pink)}.wide svg{display:block;width:100%;height:100%;min-height:220px}
+.wide div{padding:40px max(5vw,16px);align-self:center}.wide p{margin-top:10px}
+@media(max-width:640px){.wide{grid-template-columns:minmax(0,1fr)}.wide svg{height:auto}.wide div{padding-block:26px 40px}}
+</style>
+<article class="wide"><svg id="s5" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of cells growing on a porous scaffold"></svg><div><h3>Biomaterials and tissue engineering</h3><p>We design materials that help the body repair itself. This includes porous carbon fibre and PEEK scaffolds coated with calcium phosphate for bone implants, injectable hydrogels, and machine learning that predicts fibre size in electrospinning.</p></div></article>
+</section>
+
+<style>
+.pr{background:var(--pale)}.pr li{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:4px 40px;padding:20px 0;border-top:1px solid var(--line)}
+.pr ul{margin-top:32px}.pr span{color:var(--soft)}.pr li b{font-size:19px;line-height:1.3;font-weight:500}
+@media(max-width:640px){.pr li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects" class="band pr"><div class="in"><h2>Current projects</h2><ul>
+<li><b>AI-based smart sensor patch for remote monitoring and accelerated healing of chronic wounds</b><span>Principal investigator, SRIHER GATE project</span></li>
+<li><b>Automated digital microscope with a deep learning framework for tumour grading</b><span>Co-investigator, SRIHER GATE project</span></li>
+<li><b>Leg exercise apparatus for lower-limb mobility after orthopaedic surgery</b><span>Co-investigator, SRIHER GATE project with the Faculty of Physiotherapy</span></li>
+<li><b>Gamified expiratory therapy device for children with bronchial asthma</b><span>Co-investigator, SRIHER GATE project</span></li>
+<li><b>Upconversion nanoparticles for imaging and light-activated therapy</b><span>Doctoral research</span></li>
+<li><b>Automated staging of fatty liver disease from biopsy images</b><span>Deep learning study</span></li>
+</ul></div></section>
+
+<style>
+.head{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);margin-top:30px;align-items:start}
+.head img{display:block;width:100%;height:auto}.head h3{font-size:26px}.head p+p{margin-top:14px}.head h3+p{color:var(--soft);margin-top:4px}
+.head ul{margin-top:22px}.head li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line)}.head li span{color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px}.links a{display:flex;align-items:center;min-height:44px;font-weight:500}.head .add{margin-top:16px}
+@media(max-width:640px){.head{grid-template-columns:minmax(0,1fr)}.head img{max-width:240px}.head li{grid-template-columns:96px minmax(0,1fr)}}
+</style>
+<section id="people" class="band"><div class="in"><h2>People</h2><div class="head">
+<img src="naveen.jpg" width="512" height="512" alt="Portrait of Namasivaya Naveen S">
+<div><h3>Namasivaya Naveen S</h3><p>Lab head, Assistant Professor of Computer Science and Medical Engineering</p>
+<p>Naveen leads the laboratory and teaches at the Sri Ramachandra Faculty of Engineering and Technology. At IIT Madras he worked in the Cell Mechanics lab on tissue repair and on delivering therapeutics into breast cancer cells.</p>
+<ul><li><span>2021 to now</span>Assistant Professor, SRIHER</li><li><span>2018 to 2020</span>Research Fellow, IIT Madras</li><li><span>2018</span>M.Tech. Biomedical Engineering, NIT Rourkela</li><li><span>2016</span>B.E. Biomedical Engineering, SSN College of Engineering</li></ul>
+<div class="links"><a href="https://scholar.google.com/citations?user=BY8l02MAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.researchgate.net/profile/Namasivaya-Naveen-S">ResearchGate</a><a href="https://in.linkedin.com/in/snnaveen94">LinkedIn</a><a href="https://sriramachandra.edu/author/16106/">SRIHER profile</a></div>
+</div></div></div></section>
+
+<style>
+.pu{background:var(--pale)}.pu h3{margin:40px 0 14px;font-size:24px}
+.pu li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--line)}
+.pu time{font-weight:700;font-size:19px}.pu li b{display:block;font-size:17.5px;line-height:1.35;font-weight:500;max-width:80ch}.pu li p{color:var(--soft);font-size:15px;max-width:90ch;margin-top:3px}
+@media(max-width:640px){.pu li{grid-template-columns:52px minmax(0,1fr);gap:4px 12px}.pu time{font-size:16px}}
+</style>
+<section id="publications" class="band pu"><div class="in"><h2>Publications</h2>
+<h3>Journal articles</h3><ul id="pj"></ul><h3>Conference papers and book chapters</h3><ul id="pc"></ul><h3>Conference presentations</h3><ul id="pp"></ul></div></section>
+
+<style>
+.te{background:var(--pink)}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(28px,6vw,88px);margin-top:28px}
+.te h3{font-size:24px;margin-bottom:14px}.te li{padding:11px 0;border-top:1px solid var(--mid)}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="teaching" class="band te"><div class="in"><h2>Teaching</h2><div class="cols"><div><h3>Theory</h3><ul><li>Biosensors and Transducers</li><li>AI in Medicine</li><li>Digital Signal and Image Processing</li><li>Medical Device Innovation</li><li>Digital Health Technologies</li><li>Design Thinking</li><li>Medical Devices and Systems</li><li>Medical Imaging Procedures</li><li>Health Informatics</li></ul></div><div><h3>Laboratory</h3><ul><li>Biosensors Laboratory</li><li>AI in Medicine Laboratory</li><li>Medical Image Processing Laboratory</li><li>Medical Device Innovation Laboratory</li></ul></div></div></div></section>
+
+<style>
+.co{background:var(--violet);color:#fbe6ef}.co h3{margin-top:0}.co p{margin-top:8px}.co .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);margin-top:36px}
+.co address{font-style:normal;margin-top:8px}.co .add{color:#f4c9dc;border-color:#c78bd6;margin-top:14px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid #7a55a8;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.co .three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact" class="band co"><div class="in"><h2>Work with us</h2><div class="three">
+<div><h3>Students</h3><p>Write to us with the project that interests you, what you have built or studied so far, and how much time you can give each week.</p></div>
+<div><h3>Industry and clinicians</h3><p>We take on consultancy in active and non-active medical device development. Tell us the clinical need and what stage your idea has reached.</p></div>
+<div><h3>Find us</h3><address>Department of Computer Science and Medical Engineering<br>Sri Ramachandra Faculty of Engineering and Technology<br>SRIHER, Porur, Chennai</address><p><a href="mailto:namasivayanaveen@sriramachandra.edu.in" style="overflow-wrap:anywhere">namasivayanaveen@sriramachandra.edu.in</a></p></div>
+</div><footer><span>Bio-Intelligent Devices and Systems Laboratory</span><a href="#home">Back to top</a></footer></div></section>
+</main>
+
+<script>{
+let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const $=i=>document.getElementById(i),P=(r,a)=>[300+r*Math.cos(a),300+r*Math.sin(a)].map(n=>n.toFixed(1)).join(' ');
+const blob=(r,w)=>{const a=[];for(let i=0;i<72;i++){const t=i/72*6.2832;a.push(P(r+w*Math.sin(3*t+1)+w*.6*Math.sin(7*t),t))}return'M'+a.join('L')+'Z'};
+// droplet
+const cracks=[],arcs=[],salt=[];
+for(let i=0;i<46;i++){let a=i/46*6.2832+(R()-.5)*.08,r=262;const end=i%2?200-R()*30:128+R()*36;let d='M'+P(r,a);while(r>end){r-=14;a+=(R()-.5)*.045;d+='L'+P(r,a)}cracks.push(d)}
+for(let k=0;k<64;k++){const r=150+R()*98,a=R()*6.2832,w=.1+R()*.12;arcs.push(`M${P(r,a)}Q${P(r+5,a+w/2)} ${P(r-2,a+w)}`)}
+for(let i=0;i<13;i++){const a=i/13*6.2832+R()*.3,L=62+R()*48,b=[];let d=`M${P(6,a)}L${P(L,a)}`;for(let s=16;s<L;s+=9){const q=(L-s)*.34+4;for(const g of[1,-1]){const x=300+s*Math.cos(a),y=300+s*Math.sin(a);d+=`M${x.toFixed(1)} ${y.toFixed(1)}l${(q*Math.cos(a+g)).toFixed(1)} ${(q*Math.sin(a+g)).toFixed(1)}`}}salt.push(d)}
+$('drop').innerHTML=`<path d="${blob(272,3)}" fill="#c9689a" transform="translate(9 13)" opacity=".55"/><path d="${blob(270,3)}" fill="#5b2f91"/><path id="film" d="${blob(236,3)}" fill="#a65fb4"/><path id="mid" d="${blob(178,5)}" fill="#c987c4"/><path id="core" d="${blob(122,6)}" fill="#e9b3d3"/><g fill="none" stroke-linecap="round"><g id="ck" stroke="#ffdcea" stroke-width="2.6">${cracks.map(d=>`<path pathLength="1" stroke-dasharray="1 1.1" d="${d}"/>`).join('')}</g><g id="ar" stroke="#ffdcea" stroke-width="1.7">${arcs.map(d=>`<path d="${d}"/>`).join('')}</g><g id="sa" stroke="#3f2178" stroke-width="2.2">${salt.map(d=>`<path d="${d}"/>`).join('')}</g></g><path id="wet" d="M120 214A206 206 0 0 1 262 98" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>`;
+const c=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
+const dry=()=>{const v=+$('t').value,z=(i,s)=>$(i).setAttribute('transform',`translate(300 300) scale(${s}) translate(-300 -300)`);
+z('film',1.13-.13*c(v,0,45));z('mid',1.46-.46*c(v,5,55));z('core',.2+.8*c(v,20,65));$('core').style.opacity=c(v,15,50);
+$('ck').style.strokeDashoffset=1.02-1.02*c(v,45,95);$('ck').style.opacity=c(v,44,50);$('ar').style.opacity=c(v,68,95);z('sa',.25+.75*c(v,30,80));$('sa').style.opacity=c(v,30,55);$('wet').style.opacity=.8*(1-c(v,0,60));
+const s=v<25?'Wet':v<50?'A rim forms':v<75?'Salts crystallise':v<97?'The film cracks':'Dry';$('tl').textContent=s;$('t').setAttribute('aria-valuetext',s)};
+$('t').addEventListener('input',dry);dry();
+// histology
+let h='<rect width="640" height="300" fill="#ee9dbf"/>';
+for(let y=0;y<8;y++)for(let x=0;x<15;x++){const X=x*46+(y%2)*23+R()*10-8,Y=y*42+R()*10+2,f=R()<.27;h+=`<ellipse cx="${X|0}" cy="${Y|0}" rx="21" ry="19" fill="${R()<.5?'#e585ae':'#f3b2cd'}"/>`+(f?`<circle cx="${X|0}" cy="${Y|0}" r="${(10+R()*8)|0}" fill="#fff6fa"/><ellipse cx="${(X+17)|0}" cy="${(Y+8)|0}" rx="3" ry="6" fill="#4b2585"/>`:`<circle cx="${(X+3)|0}" cy="${Y|0}" r="6.5" fill="#4b2585"/>`)}
+$('s1').innerHTML=h+'<rect x="372" y="62" width="176" height="150" fill="none" stroke="#2a1452" stroke-width="5"/>';
+// scaffold
+let q='<rect width="640" height="300" fill="#5b2f91"/>';
+for(let L=0;L<2;L++){const col=L?'#f8d3e2':'#9a63b8',w=L?20:26;q+=`<g stroke="${col}" stroke-width="${w}" fill="none">`;for(let i=-1;i<9;i++){const x=i*88+L*40;q+=`<path d="M${x} -10C${x+30} 90 ${x-24} 200 ${x+16} 310"/>`}for(let i=0;i<4;i++){const y=i*88+L*36;q+=`<path d="M-10 ${y}C180 ${y+26} 420 ${y-26} 650 ${y+8}"/>`}q+='</g>'}
+for(const[x,y,a]of[[128,40,20],[214,214,-30],[306,122,12],[395,36,70],[474,212,-14],[566,126,24],[52,130,80]])q+=`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-54 0Q-20 -8 -8 -20Q12 -24 20 -8Q40 -4 58 4Q26 8 12 20Q-10 22 -18 8Q-36 6 -54 0z" fill="#d94f86"/><ellipse rx="10" ry="7" fill="#2a1452"/></g>`;
+$('s5').innerHTML=q;
+// publications: year, title, authors, venue, link
+const G='https://www.researchgate.net/publication/',me='Namasivaya Naveen S',D='https://doi.org/';
+const put=(id,a)=>$(id).innerHTML=a.map(([y,t,w,v,u])=>`<li><time>${y}</time><div><b>${u?`<a href="${u}">${t}</a>`:t}</b><p>${w}</p><p>${v}</p></div></li>`).join('');
+put('pj',[
+[2026,'Injectable Hydrogels for Biomedical Applications: A Review of the Current Clinical Landscape',`${me}, Devaharish Srikannan, Udhayan B`,'Frontiers in Biomedical Technologies',G+'414606010'],
+[2026,'Microwave-Assisted Calcium Phosphate Coatings on Carbon Fibre-Reinforced PEEK Scaffolds for Orthopaedic Implant Applications',`${me}, Monalisha Mohanta, Thirugnanam Arunachalam`,'Fibers and Polymers',G+'414449455'],
+[2026,'Harnessing Artificial Intelligence for Regeneration of Endometrium in Asherman’s Syndrome',`Gokulnath Anbalagan, ${me}, Nandakumar Venkatesan`,'Tissue Engineering and Regenerative Medicine',G+'405939399'],
+[2026,'Smart Wearable Internet of Things-Based Device With a Temperature Sensor for Early Symptom Detection of Tennis Elbow',`Nidhisheshwin M C, Arun Krishna B V, Darshana Bharani Perumal, ${me}`,'Journal of Medical Devices, 20(4), 044501',G+'400193533'],
+[2026,'Machine learning-based fibre diameter prediction using electrospinning parameters',`B Srinivasa Karthik, J Rajanithi, ${me}, Ragavan Veerarajan`,'International Journal of Computational Materials Science and Surface Engineering, 12(3), 249–259',D+'10.1504/IJCMSSE.2026.152502'],
+[2025,'Application of artificial intelligence technologies for the detection of early childhood caries',`Priyanka A, Rishi Sreekumar, ${me}`,'Discover Artificial Intelligence, 5(1), 137',G+'393469106'],
+[2024,'Deep Learning-Based Approaches for Brain Tumour Segmentation and Classification',`Vidya P Baiju, Akshitha J, ${me}`,'European Medical Journal, 9(3), 74–83',D+'10.33590/emj/NUUC2196'],
+[2024,'Advancements in early cancer diagnosis using blood-based biomarkers and a machine learning approach',`Megha Manoj, Tharunya Kalva Banuprakash, ${me}, Rajive Gandhi C, Dharshini S, Rakshaana Behum Kadar Mohideen`,'International Journal of Research in Medical Sciences, 12(2), 641–647',G+'378394029'],
+[2016,'Performance study of silver coated 316L stainless steel for orthopedic applications',`Subashini R, ${me}, Loganathan V, et al.`,'Transylvanian Review',G+'359024749']]);
+put('pc',[
+[2026,'A Deep Learning-Based Approach for the Detection of Periodontal Disease Using Convolutional Neural Networks (CNN)',`S Arthi Sri, B K Srikanth, ${me}`,'Book chapter; presented at the 1st International Conference on Artificial Intelligence Research, 2024',G+'411940518'],
+[2026,'Subject-Specific Dried Blood Droplet Morphology Analysis Using a Hybrid DenseNet201 and Random Forest Approach with XAI Interpretation',`Reshmma Vijayakumar, Kethan Sai, ${me}, Rhevathi Muthusamy`,'Conference paper',G+'404314213'],
+[2026,'GAN-Based Transfer Learning Model for Brain Tissue Classification in Progressive Multiple Sclerosis Using Electron Microscopy Images',`S Anjanaa, K M Dhyaneshwar, ${me}`,'Communications in Computer and Information Science, Springer, 64–75',G+'400350912'],
+[2025,'Knowledge Graph-Based Effective Cardiovascular Disease Treatment Using BEHRT: A Deep Learning Approach with EHR Integration',`Dhyaneshwar K M, Arthi Sri S, Srikanth B K, ${me}, Rhevathi M`,'International Conference on Data Science, Agents and Artificial Intelligence (ICDSAAI), IEEE',D+'10.1109/ICDSAAI65575.2025.11011824'],
+[2023,'Alzheimer’s Disease Prediction using Convolutional Neural Network (CNN) with Generative Adversarial Network (GAN)',`Neeraj Boyapati, Medam Bhanu Tej, Darshitha M, Shreya P, ${me}, Rajive Gandhi C, Amrutha V`,'International Conference on Data Science, Agents and Artificial Intelligence (ICDSAAI), IEEE',G+'378733649'],
+[2023,'Community-Level Process-Design for the Extraction of Lac Resin and Dye',`${me}, Saumendra K Bajpai`,'Rural Technology Development and Delivery, Springer, Singapore',G+'361491809']]);
+put('pp',[
+[2021,'Magnetic resonance imaging-conditional Pacemakers: Current design aspects',`B S Nithya Shree, ${me}`,'42nd Annual Conference of the Indian Association of Biomedical Scientists, Mangaluru',G+'359024747'],
+[2017,'Carbon fiber polyether-etherketone reinforced polyvinyl alcohol composites for bone tissue regeneration',`${me}, Tejinder Kaur, A Thirugnanam`,'6th Asian Biomaterials Congress, Thiruvananthapuram',G+'359024493'],
+[2017,'Polyether-etherketone Reinforced Chitosan-Polyethylene Glycol Composites for Biomedical Applications',`Payal Mukherjee, Tejinder Kaur, ${me}, A Thirugnanam`,'6th Asian Biomaterials Congress, Thiruvananthapuram',G+'359024740']]);
+
+}</script>
+</body></html>
